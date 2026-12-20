@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://bio46nspo5by6"]
+
+[ext_resource type="PackedScene" path="res://actors/enemies/enemy.tscn" id="1_enemy"]
+[ext_resource type="Texture2D" uid="uid://c5673dsiij0nw" path="res://assets/tiny_dungeon/tilemap_packed.png" id="2_sheet"]
+[ext_resource type="Script" uid="uid://v1ggfop0ub11" path="res://actors/enemies/states/enemy_wander_state.gd" id="3_wander"]
+[ext_resource type="Script" uid="uid://raa4v1kepda7" path="res://actors/enemies/states/enemy_chase_state.gd" id="4_chase"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_slime"]
+atlas = ExtResource("2_sheet")
+region = Rect2(0, 144, 16, 16)
+
+[node name="Slime" unique_id=654690760 instance=ExtResource("1_enemy")]
+
+[node name="Sprite2D" parent="." index="0"]
+texture = SubResource("AtlasTexture_slime")
+
+[node name="HealthComponent" parent="." index="2"]
+max_health = 2
+
+[node name="StateMachine" parent="." index="6" node_paths=PackedStringArray("initial_state")]
+initial_state = NodePath("Wander")
+
+[node name="Wander" type="Node" parent="StateMachine" index="0" unique_id=301325960 node_paths=PackedStringArray("on_target_acquired")]
+script = ExtResource("3_wander")
+radius = 255.0
+pause_time = 0.0
+on_target_acquired = NodePath("../Chase")
+
+[node name="Chase" type="Node" parent="StateMachine" index="1" unique_id=1177155795 node_paths=PackedStringArray("on_target_lost")]
+script = ExtResource("4_chase")
+speed = 40.0
+on_target_lost = NodePath("../Wander")

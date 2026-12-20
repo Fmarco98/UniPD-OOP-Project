@@ -1,0 +1,41 @@
+class_name Perception
+extends Area2D
+## Detects a target within the radius of its collision shape.
+##
+## The bodies it can detect are selected through the collision mask: for
+## example the perception of enemies detects only the [code]player[/code] layer.
+
+## Emitted when a target enters the perception radius.
+signal target_acquired
+## Emitted when the target leaves the perception radius.
+signal target_lost
+
+var _target: Node2D
+
+
+func _ready() -> void:
+	body_entered.connect(_on_body_entered)
+	body_exited.connect(_on_body_exited)
+
+
+## Whether there is a target within the perception radius.
+func has_target() -> bool:
+	return _target != null
+
+
+## Returns the global position of the target.
+func get_target_position() -> Vector2:
+	assert(has_target(), "no target perceived")
+	return _target.global_position
+
+
+func _on_body_entered(body: Node2D) -> void:
+	if _target == null:
+		_target = body
+		target_acquired.emit()
+
+
+func _on_body_exited(body: Node2D) -> void:
+	if body == _target:
+		_target = null
+		target_lost.emit()

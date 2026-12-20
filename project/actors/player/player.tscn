@@ -1,0 +1,75 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://actors/player/player.gd" id="1_player"]
+[ext_resource type="Texture2D" path="res://assets/tiny_dungeon/tilemap_packed.png" id="2_sheet"]
+[ext_resource type="Script" path="res://common/components/health_component.gd" id="3_health"]
+[ext_resource type="Script" path="res://common/components/hurtbox.gd" id="4_hurtbox"]
+[ext_resource type="PackedScene" path="res://actors/player/weapon.tscn" id="5_weapon"]
+[ext_resource type="Script" path="res://common/state_machine/state_machine.gd" id="6_state_machine"]
+[ext_resource type="Script" path="res://actors/player/states/player_idle_state.gd" id="7_idle"]
+[ext_resource type="Script" path="res://actors/player/states/player_move_state.gd" id="8_move"]
+[ext_resource type="Script" path="res://actors/player/states/player_attack_state.gd" id="9_attack"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_knight"]
+atlas = ExtResource("2_sheet")
+region = Rect2(16, 128, 16, 16)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_body"]
+radius = 5.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hurtbox"]
+size = Vector2(10, 14)
+
+[node name="Player" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 5
+motion_mode = 1
+script = ExtResource("1_player")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+texture = SubResource("AtlasTexture_knight")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 3)
+shape = SubResource("CircleShape2D_body")
+
+[node name="HealthComponent" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("3_health")
+max_health = 5
+
+[node name="Hurtbox" type="Area2D" parent="." node_paths=PackedStringArray("health")]
+unique_name_in_owner = true
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_hurtbox")
+health = NodePath("../HealthComponent")
+invulnerability_time = 1.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_hurtbox")
+
+[node name="Weapon" parent="." instance=ExtResource("5_weapon")]
+unique_name_in_owner = true
+
+[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("initial_state")]
+unique_name_in_owner = true
+script = ExtResource("6_state_machine")
+initial_state = NodePath("Idle")
+
+[node name="Idle" type="Node" parent="StateMachine" node_paths=PackedStringArray("on_move", "on_attack")]
+script = ExtResource("7_idle")
+on_move = NodePath("../Move")
+on_attack = NodePath("../Attack")
+
+[node name="Move" type="Node" parent="StateMachine" node_paths=PackedStringArray("on_stop", "on_attack")]
+script = ExtResource("8_move")
+on_stop = NodePath("../Idle")
+on_attack = NodePath("../Attack")
+
+[node name="Attack" type="Node" parent="StateMachine" node_paths=PackedStringArray("on_finished")]
+script = ExtResource("9_attack")
+on_finished = NodePath("../Idle")
