@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://c3brj3chaho0"]
+
+[ext_resource type="PackedScene" path="res://actors/enemies/enemy.tscn" id="1_p6gcy"]
+[ext_resource type="Texture2D" uid="uid://c5673dsiij0nw" path="res://assets/tiny_dungeon/tilemap_packed.png" id="2_ky5c4"]
+[ext_resource type="Script" uid="uid://bbl5freqftprh" path="res://actors/enemies/states/camouflaged_state.gd" id="3_4n2tx"]
+[ext_resource type="Script" uid="uid://raa4v1kepda7" path="res://actors/enemies/states/enemy_chase_state.gd" id="4_y6t5h"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ky5c4"]
+atlas = ExtResource("2_ky5c4")
+region = Rect2(64, 160, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xrivr"]
+atlas = ExtResource("2_ky5c4")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_13qdw"]
+atlas = ExtResource("2_ky5c4")
+region = Rect2(0, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b1lj4"]
+atlas = ExtResource("2_ky5c4")
+region = Rect2(64, 48, 16, 16)
+
+[node name="Rat" unique_id=2011300552 instance=ExtResource("1_p6gcy")]
+
+[node name="Sprite2D" parent="." index="0"]
+texture = SubResource("AtlasTexture_ky5c4")
+
+[node name="StateMachine" parent="." index="6" node_paths=PackedStringArray("initial_state")]
+initial_state = NodePath("Camouflaged")
+
+[node name="Camouflaged" type="Node" parent="StateMachine" index="0" unique_id=731483342 node_paths=PackedStringArray("on_target_acquired")]
+script = ExtResource("3_4n2tx")
+on_target_acquired = NodePath("../Chase")
+
+[node name="Sprite" type="Sprite2D" parent="StateMachine/Camouflaged" index="0" unique_id=1301615349]
+visible = false
+texture = SubResource("AtlasTexture_xrivr")
+
+[node name="Sprite2" type="Sprite2D" parent="StateMachine/Camouflaged" index="1" unique_id=1345977815]
+visible = false
+texture = SubResource("AtlasTexture_13qdw")
+
+[node name="Sprite3" type="Sprite2D" parent="StateMachine/Camouflaged" index="2" unique_id=1828102872]
+visible = false
+texture = SubResource("AtlasTexture_b1lj4")
+
+[node name="Chase" type="Node" parent="StateMachine" index="1" unique_id=1630070404 node_paths=PackedStringArray("on_target_lost")]
+script = ExtResource("4_y6t5h")
+on_target_lost = NodePath("../Camouflaged")

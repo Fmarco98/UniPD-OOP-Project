@@ -48,6 +48,19 @@ func is_dead() -> bool:
 ## Defines what happens when the actor dies.
 @abstract func _die() -> void
 
+## Cambia lo sprite e ritorna quello precedente
+func change_sprite(sprite: Sprite2D) -> Sprite2D:
+	var old_sprite: Sprite2D = _sprite
+	_sprite = sprite
+	
+	_sprite.position = old_sprite.position
+	_sprite.flip_h = old_sprite.flip_h
+	_sprite.flip_v = old_sprite.flip_v
+	
+	remove_child(old_sprite)
+	add_child(_sprite)
+	
+	return old_sprite
 
 func _on_health_died() -> void:
 	_die()

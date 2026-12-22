@@ -30,6 +30,11 @@ func has_target() -> bool:
 func get_target_position() -> Vector2:
 	return _perception.get_target_position()
 
+func get_perception_range() -> Vector2:
+	return _perception.scale
+
+func set_perception_range(new_scale: Vector2) -> void:
+	_perception.scale = new_scale
 
 func _die() -> void:
 	queue_free()
