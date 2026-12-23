@@ -1,11 +1,11 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://d20b2k6q11uug"]
 
-[ext_resource type="Script" path="res://actors/enemies/enemy.gd" id="1_enemy"]
-[ext_resource type="Script" path="res://common/components/health_component.gd" id="2_health"]
-[ext_resource type="Script" path="res://common/components/hurtbox.gd" id="3_hurtbox"]
-[ext_resource type="Script" path="res://common/components/hitbox.gd" id="4_hitbox"]
-[ext_resource type="Script" path="res://common/components/perception.gd" id="5_perception"]
-[ext_resource type="Script" path="res://common/state_machine/state_machine.gd" id="6_state_machine"]
+[ext_resource type="Script" uid="uid://cqx4rlq1xq2fb" path="res://actors/enemies/enemy.gd" id="1_enemy"]
+[ext_resource type="Script" uid="uid://d1b1v1v0ssbxn" path="res://common/components/health_component.gd" id="2_health"]
+[ext_resource type="Script" uid="uid://2oj7rw8ownbw" path="res://common/components/hurtbox.gd" id="3_hurtbox"]
+[ext_resource type="Script" uid="uid://dqabhso7q4lvg" path="res://common/components/hitbox.gd" id="4_hitbox"]
+[ext_resource type="Script" uid="uid://dyfq1i2uxti7w" path="res://common/components/perception.gd" id="5_perception"]
+[ext_resource type="Script" uid="uid://co6ux6sekdx4m" path="res://common/state_machine/state_machine.gd" id="6_state_machine"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_body"]
 radius = 5.0
@@ -19,24 +19,24 @@ radius = 6.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_perception"]
 radius = 64.0
 
-[node name="Enemy" type="CharacterBody2D"]
+[node name="Enemy" type="CharacterBody2D" unique_id=744514418]
 collision_layer = 4
 collision_mask = 7
 motion_mode = 1
 script = ExtResource("1_enemy")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=800632171]
 unique_name_in_owner = true
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1322659502]
 position = Vector2(0, 3)
 shape = SubResource("CircleShape2D_body")
 
-[node name="HealthComponent" type="Node" parent="."]
+[node name="HealthComponent" type="Node" parent="." unique_id=970743161]
 unique_name_in_owner = true
 script = ExtResource("2_health")
 
-[node name="Hurtbox" type="Area2D" parent="." node_paths=PackedStringArray("health")]
+[node name="Hurtbox" type="Area2D" parent="." unique_id=983169759 node_paths=PackedStringArray("health")]
 unique_name_in_owner = true
 collision_layer = 16
 collision_mask = 0
@@ -45,35 +45,36 @@ script = ExtResource("3_hurtbox")
 health = NodePath("../HealthComponent")
 invulnerability_time = 0.3
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1788674428]
 position = Vector2(0, 1)
 shape = SubResource("RectangleShape2D_hurtbox")
 
-[node name="Hitbox" type="Area2D" parent="."]
+[node name="Hitbox" type="Area2D" parent="." unique_id=657926937]
+unique_name_in_owner = true
 collision_layer = 0
 collision_mask = 8
 monitorable = false
 script = ExtResource("4_hitbox")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=246105760]
 position = Vector2(0, 2)
 shape = SubResource("CircleShape2D_hitbox")
 
-[node name="Perception" type="Area2D" parent="."]
+[node name="Perception" type="Area2D" parent="." unique_id=701423481]
 unique_name_in_owner = true
 collision_layer = 0
 collision_mask = 2
 monitorable = false
 script = ExtResource("5_perception")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Perception"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Perception" unique_id=1221146429]
 shape = SubResource("CircleShape2D_perception")
 
-[node name="StateMachine" type="Node" parent="."]
+[node name="StateMachine" type="Node" parent="." unique_id=1687332510]
 unique_name_in_owner = true
 script = ExtResource("6_state_machine")
 
-[node name="StateLabel" type="Label" parent="."]
+[node name="StateLabel" type="Label" parent="." unique_id=1117521411]
 unique_name_in_owner = true
 offset_left = -32.0
 offset_top = -19.0

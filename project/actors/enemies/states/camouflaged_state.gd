@@ -35,7 +35,6 @@ func enter() -> void:
 func physics_update(_delta: float) -> void:
 	if _enemy.has_target():
 		_transition_to(on_target_acquired)
-		return
 
 
 func exit() -> void:
@@ -45,6 +44,4 @@ func exit() -> void:
 
 
 func _get_random_sprite() -> Sprite2D:
-	var random: RandomNumberGenerator = RandomNumberGenerator.new()
-	
-	return _camouflaged_sprites[random.randi_range(0, _camouflaged_sprites.size()-1)]
+	return _camouflaged_sprites[randi_range(0, _camouflaged_sprites.size()-1)]

@@ -10,6 +10,8 @@ extends Actor
 ## Starting position of the enemy.
 var home_position: Vector2
 
+@onready var hitbox: Hitbox = %Hitbox
+
 @onready var _perception: Perception = %Perception
 @onready var _state_machine: StateMachine = %StateMachine
 @onready var _state_label: Label = %StateLabel

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c3brj3chaho0"]
 
-[ext_resource type="PackedScene" path="res://actors/enemies/enemy.tscn" id="1_p6gcy"]
+[ext_resource type="PackedScene" uid="uid://d20b2k6q11uug" path="res://actors/enemies/enemy.tscn" id="1_p6gcy"]
 [ext_resource type="Texture2D" uid="uid://c5673dsiij0nw" path="res://assets/tiny_dungeon/tilemap_packed.png" id="2_ky5c4"]
 [ext_resource type="Script" uid="uid://bbl5freqftprh" path="res://actors/enemies/states/camouflaged_state.gd" id="3_4n2tx"]
 [ext_resource type="Script" uid="uid://raa4v1kepda7" path="res://actors/enemies/states/enemy_chase_state.gd" id="4_y6t5h"]
@@ -23,10 +23,10 @@ region = Rect2(64, 48, 16, 16)
 
 [node name="Rat" unique_id=2011300552 instance=ExtResource("1_p6gcy")]
 
-[node name="Sprite2D" parent="." index="0"]
+[node name="Sprite2D" parent="." index="0" unique_id=800632171]
 texture = SubResource("AtlasTexture_ky5c4")
 
-[node name="StateMachine" parent="." index="6" node_paths=PackedStringArray("initial_state")]
+[node name="StateMachine" parent="." index="6" unique_id=1687332510 node_paths=PackedStringArray("initial_state")]
 initial_state = NodePath("Camouflaged")
 
 [node name="Camouflaged" type="Node" parent="StateMachine" index="0" unique_id=731483342 node_paths=PackedStringArray("on_target_acquired")]

@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://devtjtcdq16dp"]
+
+[ext_resource type="PackedScene" uid="uid://d20b2k6q11uug" path="res://actors/enemies/enemy.tscn" id="1_icjpr"]
+[ext_resource type="Texture2D" uid="uid://c5673dsiij0nw" path="res://assets/tiny_dungeon/tilemap_packed.png" id="2_qpdoo"]
+[ext_resource type="Script" uid="uid://v1ggfop0ub11" path="res://actors/enemies/states/enemy_wander_state.gd" id="3_y7ywl"]
+[ext_resource type="Script" uid="uid://c3sb42tbli5pd" path="res://actors/enemies/states/rush_state.gd" id="4_vshp1"]
+[ext_resource type="Script" uid="uid://raa4v1kepda7" path="res://actors/enemies/states/enemy_chase_state.gd" id="5_vnqsi"]
+[ext_resource type="Script" uid="uid://bjepw3o5upc3g" path="res://actors/enemies/states/flee_state.gd" id="6_5xwhc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_18xqe"]
+atlas = ExtResource("2_qpdoo")
+region = Rect2(16, 144, 16, 16)
+
+[node name="Rusher" unique_id=1401921498 instance=ExtResource("1_icjpr")]
+
+[node name="Sprite2D" parent="." index="0" unique_id=800632171]
+texture = SubResource("AtlasTexture_18xqe")
+
+[node name="HealthComponent" parent="." index="2" unique_id=970743161]
+max_health = 20
+
+[node name="StateMachine" parent="." index="6" unique_id=1687332510 node_paths=PackedStringArray("initial_state")]
+initial_state = NodePath("Wander")
+
+[node name="Wander" type="Node" parent="StateMachine" index="0" unique_id=1466899343 node_paths=PackedStringArray("on_target_acquired")]
+script = ExtResource("3_y7ywl")
+speed = 10.0
+on_target_acquired = NodePath("../Rush")
+
+[node name="Rush" type="Node" parent="StateMachine" index="1" unique_id=2015466942 node_paths=PackedStringArray("after_rush", "on_target_lost", "on_low_health")]
+script = ExtResource("4_vshp1")
+after_rush = NodePath("../Chase")
+on_target_lost = NodePath("../Wander")
+on_low_health = NodePath("../Flee")
+
+[node name="Chase" type="Node" parent="StateMachine" index="2" unique_id=154473333 node_paths=PackedStringArray("on_target_lost", "on_low_health")]
+script = ExtResource("5_vnqsi")
+speed = 10.0
+on_target_lost = NodePath("../Wander")
+low_health_percentage = 0.25
+on_low_health = NodePath("../Flee")
+
+[node name="Flee" type="Node" parent="StateMachine" index="3" unique_id=1466764172 node_paths=PackedStringArray("after_flee", "on_target_lost")]
+script = ExtResource("6_5xwhc")
+after_flee = NodePath("../Rush")
+on_target_lost = NodePath("../Wander")
