@@ -10,8 +10,9 @@ signal target_acquired
 ## Emitted when the target leaves the perception radius.
 signal target_lost
 
-var _target: Node2D
+@export var collision_shape: CollisionShape2D
 
+var _target: Node2D
 
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)

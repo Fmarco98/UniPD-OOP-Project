@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://b7022v47co0oc"]
+
+[ext_resource type="PackedScene" uid="uid://d20b2k6q11uug" path="res://actors/enemies/enemy.tscn" id="1_7d718"]
+[ext_resource type="Script" uid="uid://by7v4gwetl80m" path="res://common/components/spawner.gd" id="2_apm8b"]
+[ext_resource type="Texture2D" uid="uid://c5673dsiij0nw" path="res://assets/tiny_dungeon/tilemap_packed.png" id="2_xv55y"]
+[ext_resource type="Script" uid="uid://v1ggfop0ub11" path="res://actors/enemies/states/enemy_wander_state.gd" id="3_ltx0k"]
+[ext_resource type="Script" uid="uid://bjepw3o5upc3g" path="res://actors/enemies/states/flee_state.gd" id="4_434pj"]
+[ext_resource type="Script" uid="uid://ciuctdhji7vc8" path="res://actors/enemies/states/distance_attack_state.gd" id="5_434pj"]
+[ext_resource type="Script" uid="uid://by3ypkyqex2if" path="res://actors/enemies/states/cooldown_state.gd" id="5_ltx0k"]
+[ext_resource type="Script" uid="uid://ch2xg3peufbu5" path="res://distance_attack_strategies/bomb_on_player_attack_strategy.gd" id="6_15wql"]
+[ext_resource type="PackedScene" uid="uid://db3gbyrdgkvfl" path="res://hazards/bomb/bomb.tscn" id="6_n4ffe"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_838wa"]
+atlas = ExtResource("2_xv55y")
+region = Rect2(64, 112, 16, 16)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_15wql"]
+radius = 128.0
+
+[node name="Bomber" unique_id=744514418 instance=ExtResource("1_7d718")]
+
+[node name="Sprite2D" parent="." index="0" unique_id=800632171]
+texture = SubResource("AtlasTexture_838wa")
+
+[node name="Hitbox" parent="." index="4" unique_id=657926937]
+damage = 0
+active = false
+
+[node name="CollisionShape2D" parent="Perception" parent_id_path=PackedInt32Array(701423481) index="0" unique_id=1221146429]
+shape = SubResource("CircleShape2D_15wql")
+
+[node name="StateMachine" parent="." index="6" unique_id=1687332510 node_paths=PackedStringArray("initial_state")]
+initial_state = NodePath("Wander")
+
+[node name="Wander" type="Node" parent="StateMachine" index="0" unique_id=339577765 node_paths=PackedStringArray("on_target_acquired")]
+script = ExtResource("3_ltx0k")
+speed = 20.0
+on_target_acquired = NodePath("../DistanceAttack")
+
+[node name="Flee" type="Node" parent="StateMachine" index="1" unique_id=1894593439 node_paths=PackedStringArray("after_flee")]
+script = ExtResource("4_434pj")
+speed = 81.01
+radius = 75.0
+after_flee = NodePath("../DistanceAttack")
+
+[node name="DistanceAttack" type="Node" parent="StateMachine" index="2" unique_id=724800529 node_paths=PackedStringArray("on_target_lost", "after_attack", "on_target_too_close", "spawner", "attackStrategy")]
+script = ExtResource("5_434pj")
+on_target_lost = NodePath("../Wander")
+after_attack = NodePath("../Cooldown")
+target_too_close_range = 50.0
+on_target_too_close = NodePath("../Flee")
+spawner = NodePath("../../Spawner")
+attackStrategy = NodePath("BombingStrategy")
+
+[node name="BombingStrategy" type="Node" parent="StateMachine/DistanceAttack" index="0" unique_id=1239243244]
+script = ExtResource("6_15wql")
+spawnableHazard = ExtResource("6_n4ffe")
+
+[node name="Cooldown" type="Node" parent="StateMachine" index="3" unique_id=70325383 node_paths=PackedStringArray("after_cooldown")]
+script = ExtResource("5_ltx0k")
+after_cooldown = NodePath("../DistanceAttack")
+cooldown_time = 2.0
+
+[node name="Spawner" type="Node" parent="." index="8" unique_id=1009974268]
+script = ExtResource("2_apm8b")
+
+[node name="HealthBar" parent="." index="9" unique_id=515595167]
+offset_top = -11.0
+offset_bottom = -7.0

@@ -1,21 +1,17 @@
 class_name CamoufalgedState
 extends EnemyState
 
-@export_range(0.1, 2.0, 0.05) var perception_range_factor: float = 1.0
+@export_range(1.0, 300.0, 1.0) var perception_range: float = 40.0
 @export var on_target_acquired: State
 
 var _camouflaged_sprites: Array[Sprite2D]
 
 var _enemy_sprite: Sprite2D
-var _original_range: Vector2
+var _original_range: float
 
 
 func _ready() -> void:
-	for node: Node in get_children():
-		var sprite: Sprite2D = node as Sprite2D
-		# Questa condizione non si deve mai verificare poi i figli sono Sprite2D per design
-		assert(sprite != null, "Presenza di nodi non Sprite2D come figli di camouflaged")
-		
+	for sprite: Sprite2D in get_children():
 		sprite.hide()
 		_camouflaged_sprites.append(sprite)
 	
@@ -29,7 +25,7 @@ func enter() -> void:
 	_enemy_sprite.hide()
 	
 	_original_range = _enemy.get_perception_range()
-	_enemy.set_perception_range(_original_range * perception_range_factor)
+	_enemy.set_perception_range(perception_range)
 
 
 func physics_update(_delta: float) -> void:

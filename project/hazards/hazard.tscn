@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://brqyar2pj5xuo"]
+
+[ext_resource type="Script" uid="uid://dqabhso7q4lvg" path="res://common/components/hitbox.gd" id="2_tm0jo"]
+
+[node name="Hazard" type="Node2D" unique_id=1885611321]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1039950558]
+unique_name_in_owner = true
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=101934169]
+unique_name_in_owner = true
+collision_layer = 0
+collision_mask = 12
+script = ExtResource("2_tm0jo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=246454632]

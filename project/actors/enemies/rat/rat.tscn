@@ -31,6 +31,7 @@ initial_state = NodePath("Camouflaged")
 
 [node name="Camouflaged" type="Node" parent="StateMachine" index="0" unique_id=731483342 node_paths=PackedStringArray("on_target_acquired")]
 script = ExtResource("3_4n2tx")
+perception_range = 20.0
 on_target_acquired = NodePath("../Chase")
 
 [node name="Sprite" type="Sprite2D" parent="StateMachine/Camouflaged" index="0" unique_id=1301615349]
@@ -48,3 +49,7 @@ texture = SubResource("AtlasTexture_b1lj4")
 [node name="Chase" type="Node" parent="StateMachine" index="1" unique_id=1630070404 node_paths=PackedStringArray("on_target_lost")]
 script = ExtResource("4_y6t5h")
 on_target_lost = NodePath("../Camouflaged")
+
+[node name="HealthBar" parent="." index="8" unique_id=515595167]
+offset_top = -11.0
+offset_bottom = -7.0

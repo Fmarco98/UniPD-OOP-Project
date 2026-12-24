@@ -19,6 +19,12 @@ radius = 6.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_perception"]
 radius = 64.0
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xrivr"]
+bg_color = Color(0.17641908, 0.17641911, 0.17641899, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_13qdw"]
+bg_color = Color(0.7262234, 2.695322e-06, 2.8878452e-07, 1)
+
 [node name="Enemy" type="CharacterBody2D" unique_id=744514418]
 collision_layer = 4
 collision_mask = 7
@@ -60,12 +66,13 @@ script = ExtResource("4_hitbox")
 position = Vector2(0, 2)
 shape = SubResource("CircleShape2D_hitbox")
 
-[node name="Perception" type="Area2D" parent="." unique_id=701423481]
+[node name="Perception" type="Area2D" parent="." unique_id=701423481 node_paths=PackedStringArray("collision_shape")]
 unique_name_in_owner = true
 collision_layer = 0
 collision_mask = 2
 monitorable = false
 script = ExtResource("5_perception")
+collision_shape = NodePath("CollisionShape2D")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Perception" unique_id=1221146429]
 shape = SubResource("CircleShape2D_perception")
@@ -85,3 +92,14 @@ theme_override_constants/outline_size = 2
 theme_override_font_sizes/font_size = 6
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=515595167]
+unique_name_in_owner = true
+offset_left = -6.0
+offset_top = -9.0
+offset_right = 18.0
+offset_bottom = -5.0
+scale = Vector2(0.5, 0.5)
+theme_override_styles/background = SubResource("StyleBoxFlat_xrivr")
+theme_override_styles/fill = SubResource("StyleBoxFlat_13qdw")
+show_percentage = false

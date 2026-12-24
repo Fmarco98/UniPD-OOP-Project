@@ -40,7 +40,10 @@ on_target_lost = NodePath("../Wander")
 low_health_percentage = 0.25
 on_low_health = NodePath("../Flee")
 
-[node name="Flee" type="Node" parent="StateMachine" index="3" unique_id=1466764172 node_paths=PackedStringArray("after_flee", "on_target_lost")]
+[node name="Flee" type="Node" parent="StateMachine" index="3" unique_id=1466764172 node_paths=PackedStringArray("after_flee")]
 script = ExtResource("6_5xwhc")
 after_flee = NodePath("../Rush")
-on_target_lost = NodePath("../Wander")
+
+[node name="HealthBar" parent="." index="8" unique_id=515595167]
+offset_top = -11.0
+offset_bottom = -7.0
