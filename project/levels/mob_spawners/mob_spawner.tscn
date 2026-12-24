@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://dujuxox0p1d00"]
+
+[ext_resource type="Script" uid="uid://o10fnl2n7v7d" path="res://levels/mob_spawners/mob_spawner.gd" id="1_in2sl"]
+[ext_resource type="Texture2D" uid="uid://c5673dsiij0nw" path="res://assets/tiny_dungeon/tilemap_packed.png" id="1_syr38"]
+[ext_resource type="Script" uid="uid://by7v4gwetl80m" path="res://common/components/spawner.gd" id="3_kacsl"]
+[ext_resource type="Script" uid="uid://dyfq1i2uxti7w" path="res://common/components/perception.gd" id="4_eyfww"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
+size = Vector2(16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xrivr"]
+atlas = ExtResource("1_syr38")
+region = Rect2(80, 80, 16, 16)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xrivr"]
+radius = 160.0
+
+[node name="MobSpawner" type="StaticBody2D" unique_id=1750870826]
+script = ExtResource("1_in2sl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1643147854]
+shape = SubResource("RectangleShape2D_xrivr")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=86129349]
+texture = SubResource("AtlasTexture_xrivr")
+
+[node name="Spawner" type="Node" parent="." unique_id=439940531]
+unique_name_in_owner = true
+script = ExtResource("3_kacsl")
+
+[node name="Perception" type="Area2D" parent="." unique_id=1312852685]
+unique_name_in_owner = true
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("4_eyfww")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Perception" unique_id=1165080058]
+shape = SubResource("CircleShape2D_xrivr")
+
+[node name="Label" type="Label" parent="." unique_id=1030459681]
+unique_name_in_owner = true
+offset_left = -13.0
+offset_top = -16.0
+offset_right = 73.666664
+offset_bottom = 7.0
+scale = Vector2(0.3, 0.3)
+horizontal_alignment = 1
+vertical_alignment = 1

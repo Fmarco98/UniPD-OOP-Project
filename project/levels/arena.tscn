@@ -3,8 +3,12 @@
 [ext_resource type="Script" uid="uid://cdbu3cq1nakhr" path="res://levels/arena.gd" id="1_arena"]
 [ext_resource type="TileSet" uid="uid://bq5kedmtm5ifa" path="res://levels/dungeon_tile_set.tres" id="2_tile_set"]
 [ext_resource type="PackedScene" path="res://actors/player/player.tscn" id="3_player"]
+[ext_resource type="PackedScene" uid="uid://b7022v47co0oc" path="res://actors/enemies/bomber/bomber.tscn" id="4_p17xp"]
+[ext_resource type="PackedScene" uid="uid://c3brj3chaho0" path="res://actors/enemies/rat/rat.tscn" id="5_7tkjc"]
 [ext_resource type="PackedScene" path="res://ui/hud.tscn" id="5_hud"]
-[ext_resource type="PackedScene" uid="uid://devtjtcdq16dp" path="res://actors/enemies/rusher/rusher.tscn" id="6_65vf4"]
+[ext_resource type="PackedScene" uid="uid://dujuxox0p1d00" path="res://levels/mob_spawners/mob_spawner.tscn" id="5_p17xp"]
+[ext_resource type="PackedScene" uid="uid://devtjtcdq16dp" path="res://actors/enemies/rusher/rusher.tscn" id="6_wnykg"]
+[ext_resource type="PackedScene" uid="uid://bio46nspo5by6" path="res://actors/enemies/slime/slime.tscn" id="7_rmxmb"]
 
 [node name="Arena" type="Node2D" unique_id=1611514715]
 script = ExtResource("1_arena")
@@ -30,8 +34,12 @@ position = Vector2(64, 112)
 unique_name_in_owner = true
 y_sort_enabled = true
 
-[node name="Rusher" parent="Entities/Enemies" unique_id=1401921498 instance=ExtResource("6_65vf4")]
-position = Vector2(120, 186)
+[node name="MobSpawners" type="Node2D" parent="." unique_id=1536707893]
+
+[node name="MobSpawner" parent="MobSpawners" unique_id=1750870826 instance=ExtResource("5_p17xp")]
+position = Vector2(255, 119)
+spawn_set_dimentions = 2
+mobs = Array[PackedScene]([ExtResource("7_rmxmb"), ExtResource("6_wnykg"), ExtResource("5_7tkjc"), ExtResource("4_p17xp")])
 
 [node name="Hud" parent="." unique_id=209292448 node_paths=PackedStringArray("player") instance=ExtResource("5_hud")]
 unique_name_in_owner = true
