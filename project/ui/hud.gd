@@ -6,10 +6,10 @@ extends CanvasLayer
 ## Player whose health is shown.
 @export var player: Player
 
-@onready var _health_label: Label = %HealthLabel
+@onready var _health_bar: ProgressBar = %HealthBar
+@onready var _spawners_label: Label = %SpawnersLabel
 @onready var _enemies_label: Label = %EnemiesLabel
 @onready var _message_label: Label = %MessageLabel
-
 
 func _ready() -> void:
 	_message_label.hide()
@@ -22,6 +22,8 @@ func _ready() -> void:
 func set_enemies_left(count: int) -> void:
 	_enemies_label.text = "Enemies: %d" % count
 
+func set_spawners_left(count: int) -> void:
+	_spawners_label.text = "Spawners: %d" % count
 
 ## Shows the victory message.
 func show_victory() -> void:
@@ -34,7 +36,8 @@ func _show_message(text: String) -> void:
 
 
 func _on_player_health_changed(current: int, maximum: int) -> void:
-	_health_label.text = "Health: %d/%d" % [current, maximum]
+	_health_bar.value = current
+	_health_bar.max_value = maximum
 
 
 func _on_player_died() -> void:

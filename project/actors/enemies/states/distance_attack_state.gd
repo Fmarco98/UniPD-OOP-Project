@@ -22,7 +22,6 @@ func physics_update(delta: float) -> void:
 		_transition_to(on_target_too_close)
 		return
 	
-	#attack: spawna l'hazard
 	spawner.spawn(attackStrategy.perform_strategy(_enemy, _enemy.get_target_position()))
 	if transit_after_attack:
 		_transition_to(after_attack)

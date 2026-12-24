@@ -1,5 +1,5 @@
 class_name CooldownState
-extends EnemyState
+extends State
 
 @export var after_cooldown: State
 @export_range(0.0, 60.0, 0.1, "suffix:s") var cooldown_time: float = 0.5

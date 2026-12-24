@@ -6,7 +6,7 @@
 [ext_resource type="Script" uid="uid://v1ggfop0ub11" path="res://actors/enemies/states/enemy_wander_state.gd" id="3_ltx0k"]
 [ext_resource type="Script" uid="uid://bjepw3o5upc3g" path="res://actors/enemies/states/flee_state.gd" id="4_434pj"]
 [ext_resource type="Script" uid="uid://ciuctdhji7vc8" path="res://actors/enemies/states/distance_attack_state.gd" id="5_434pj"]
-[ext_resource type="Script" uid="uid://by3ypkyqex2if" path="res://actors/enemies/states/cooldown_state.gd" id="5_ltx0k"]
+[ext_resource type="Script" uid="uid://by3ypkyqex2if" path="res://common/state_machine/states/cooldown_state.gd" id="5_ltx0k"]
 [ext_resource type="Script" uid="uid://ch2xg3peufbu5" path="res://distance_attack_strategies/bomb_on_player_attack_strategy.gd" id="6_15wql"]
 [ext_resource type="PackedScene" uid="uid://db3gbyrdgkvfl" path="res://hazards/bomb/bomb.tscn" id="6_n4ffe"]
 

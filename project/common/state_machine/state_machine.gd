@@ -63,6 +63,11 @@ func get_current_state() -> State:
 
 
 func _change_state(next_state: State) -> void:
+	if Engine.is_editor_hint():
+		return
+	call_deferred("_apply_change_state", next_state)
+
+func _apply_change_state(next_state: State) -> void:
 	assert(next_state != null, "%s: transition to a null state" % owner.name)
 	assert(next_state.get_parent() == self, "%s: %s does not belong to this machine" % [owner.name, next_state.name])
 	if _current_state != null:

@@ -18,7 +18,6 @@ func _ready() -> void:
 		"Low health abilitato e 'on_low_health' = null"
 	)
 
-
 func enter() -> void:
 	_pick_destination()
 
@@ -45,5 +44,6 @@ func physics_update(_delta: float) -> void:
 func _pick_destination() -> void:
 	if not _enemy.has_target():
 		_transition_to(on_target_lost)
+		return
 	
 	_destination = _enemy.get_target_position()
