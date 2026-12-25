@@ -7,7 +7,7 @@ var facing: Vector2 = Vector2.RIGHT
 
 @onready var _weapon: Weapon = %Weapon
 @onready var _state_machine: StateMachine = %StateMachine
-
+@onready var _interactor: Interactor = %Interactor
 
 ## Returns the movement direction requested by the player.
 func get_input_direction() -> Vector2:
@@ -24,6 +24,8 @@ func move(direction: Vector2, speed: float) -> void:
 func attack() -> void:
 	await _weapon.swing(facing)
 
+func interact() -> void:
+	_interactor.interact()
 
 func _die() -> void:
 	stop()

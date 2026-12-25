@@ -13,6 +13,8 @@ extends PlayerState
 func handle_input(event: InputEvent) -> void:
 	if event.is_action_pressed(&"attack"):
 		_transition_to(on_attack)
+	if event.is_action_pressed(&"interact"):
+		_player.interact()
 
 
 func physics_update(_delta: float) -> void:

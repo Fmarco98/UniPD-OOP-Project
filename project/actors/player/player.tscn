@@ -1,14 +1,15 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://6fig0yggu14d"]
 
-[ext_resource type="Script" path="res://actors/player/player.gd" id="1_player"]
-[ext_resource type="Texture2D" path="res://assets/tiny_dungeon/tilemap_packed.png" id="2_sheet"]
-[ext_resource type="Script" path="res://common/components/health_component.gd" id="3_health"]
-[ext_resource type="Script" path="res://common/components/hurtbox.gd" id="4_hurtbox"]
+[ext_resource type="Script" uid="uid://cowvjlghg5vjk" path="res://actors/player/player.gd" id="1_player"]
+[ext_resource type="Texture2D" uid="uid://c5673dsiij0nw" path="res://assets/tiny_dungeon/tilemap_packed.png" id="2_sheet"]
+[ext_resource type="Script" uid="uid://d1b1v1v0ssbxn" path="res://common/components/health_component.gd" id="3_health"]
+[ext_resource type="Script" uid="uid://2oj7rw8ownbw" path="res://common/components/hurtbox.gd" id="4_hurtbox"]
 [ext_resource type="PackedScene" path="res://actors/player/weapon.tscn" id="5_weapon"]
-[ext_resource type="Script" path="res://common/state_machine/state_machine.gd" id="6_state_machine"]
-[ext_resource type="Script" path="res://actors/player/states/player_idle_state.gd" id="7_idle"]
-[ext_resource type="Script" path="res://actors/player/states/player_move_state.gd" id="8_move"]
-[ext_resource type="Script" path="res://actors/player/states/player_attack_state.gd" id="9_attack"]
+[ext_resource type="Script" uid="uid://co6ux6sekdx4m" path="res://common/state_machine/state_machine.gd" id="6_state_machine"]
+[ext_resource type="Script" uid="uid://ba4kyau7lruhb" path="res://actors/player/states/player_idle_state.gd" id="7_idle"]
+[ext_resource type="Script" uid="uid://ccxc05sxbjp4h" path="res://actors/player/states/player_move_state.gd" id="8_move"]
+[ext_resource type="Script" uid="uid://dhjles1ph3077" path="res://actors/player/states/player_attack_state.gd" id="9_attack"]
+[ext_resource type="Script" uid="uid://bvt1tkdwyfkj4" path="res://common/components/interactor.gd" id="10_lsln6"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_knight"]
 atlas = ExtResource("2_sheet")
@@ -20,26 +21,29 @@ radius = 5.0
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hurtbox"]
 size = Vector2(10, 14)
 
-[node name="Player" type="CharacterBody2D"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
+size = Vector2(10, 10)
+
+[node name="Player" type="CharacterBody2D" unique_id=1717394367]
 collision_layer = 2
 collision_mask = 5
 motion_mode = 1
 script = ExtResource("1_player")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=27197461]
 unique_name_in_owner = true
 texture = SubResource("AtlasTexture_knight")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1169236566]
 position = Vector2(0, 3)
 shape = SubResource("CircleShape2D_body")
 
-[node name="HealthComponent" type="Node" parent="."]
+[node name="HealthComponent" type="Node" parent="." unique_id=395692100]
 unique_name_in_owner = true
 script = ExtResource("3_health")
 max_health = 5
 
-[node name="Hurtbox" type="Area2D" parent="." node_paths=PackedStringArray("health")]
+[node name="Hurtbox" type="Area2D" parent="." unique_id=896602613 node_paths=PackedStringArray("health")]
 unique_name_in_owner = true
 collision_layer = 8
 collision_mask = 0
@@ -48,28 +52,38 @@ script = ExtResource("4_hurtbox")
 health = NodePath("../HealthComponent")
 invulnerability_time = 1.0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=355335026]
 position = Vector2(0, 1)
 shape = SubResource("RectangleShape2D_hurtbox")
 
-[node name="Weapon" parent="." instance=ExtResource("5_weapon")]
+[node name="Weapon" parent="." unique_id=950480283 instance=ExtResource("5_weapon")]
 unique_name_in_owner = true
 
-[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("initial_state")]
+[node name="StateMachine" type="Node" parent="." unique_id=485096636 node_paths=PackedStringArray("initial_state")]
 unique_name_in_owner = true
 script = ExtResource("6_state_machine")
 initial_state = NodePath("Idle")
 
-[node name="Idle" type="Node" parent="StateMachine" node_paths=PackedStringArray("on_move", "on_attack")]
+[node name="Idle" type="Node" parent="StateMachine" unique_id=1391929730 node_paths=PackedStringArray("on_move", "on_attack")]
 script = ExtResource("7_idle")
 on_move = NodePath("../Move")
 on_attack = NodePath("../Attack")
 
-[node name="Move" type="Node" parent="StateMachine" node_paths=PackedStringArray("on_stop", "on_attack")]
+[node name="Move" type="Node" parent="StateMachine" unique_id=191065 node_paths=PackedStringArray("on_stop", "on_attack")]
 script = ExtResource("8_move")
 on_stop = NodePath("../Idle")
 on_attack = NodePath("../Attack")
 
-[node name="Attack" type="Node" parent="StateMachine" node_paths=PackedStringArray("on_finished")]
+[node name="Attack" type="Node" parent="StateMachine" unique_id=1256580752 node_paths=PackedStringArray("on_finished")]
 script = ExtResource("9_attack")
 on_finished = NodePath("../Idle")
+
+[node name="Interactor" type="Area2D" parent="." unique_id=1298938727 node_paths=PackedStringArray("player")]
+unique_name_in_owner = true
+collision_layer = 64
+collision_mask = 32
+script = ExtResource("10_lsln6")
+player = NodePath("..")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactor" unique_id=45108222]
+shape = SubResource("RectangleShape2D_xrivr")

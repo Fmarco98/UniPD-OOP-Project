@@ -37,6 +37,10 @@ func take_damage(amount: int) -> void:
 		died.emit()
 
 
+func full_heal() -> void:
+	heal(max_health - _health)
+
+
 ## Adds [param amount] health points, without exceeding [member max_health].
 func heal(amount: int) -> void:
 	if is_dead():
