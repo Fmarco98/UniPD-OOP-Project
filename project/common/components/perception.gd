@@ -15,6 +15,10 @@ signal target_lost
 var _target: Node2D
 
 func _ready() -> void:
+	#Duplicazione perchè il 'rat' effetua il resize, quindi devo essere indipendenti dalla risorsa
+	if collision_shape != null and collision_shape.shape != null:
+		collision_shape.shape = collision_shape.shape.duplicate()
+	
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
 
@@ -28,6 +32,15 @@ func has_target() -> bool:
 func get_target_position() -> Vector2:
 	assert(has_target(), "no target perceived")
 	return _target.global_position
+
+func get_perception_range() -> float:
+	if collision_shape == null:
+		return 0.0
+	return (collision_shape.shape as CircleShape2D).radius
+	
+func set_perception_range(new_range: float) -> void:
+	if collision_shape != null:
+		(collision_shape.shape as CircleShape2D).radius = new_range
 
 
 func _on_body_entered(body: Node2D) -> void:

@@ -9,6 +9,9 @@
 atlas = ExtResource("2_sheet")
 region = Rect2(0, 144, 16, 16)
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_y2cpt"]
+radius = 64.0
+
 [node name="Slime" unique_id=654690760 instance=ExtResource("1_enemy")]
 
 [node name="Sprite2D" parent="." index="0" unique_id=800632171]
@@ -16,6 +19,9 @@ texture = SubResource("AtlasTexture_slime")
 
 [node name="HealthComponent" parent="." index="2" unique_id=970743161]
 max_health = 2
+
+[node name="CollisionShape2D" parent="Perception" parent_id_path=PackedInt32Array(701423481) index="0" unique_id=1221146429]
+shape = SubResource("CircleShape2D_y2cpt")
 
 [node name="StateMachine" parent="." index="6" unique_id=1687332510 node_paths=PackedStringArray("initial_state")]
 initial_state = NodePath("Wander")
@@ -30,4 +36,3 @@ on_target_acquired = NodePath("../Chase")
 script = ExtResource("4_chase")
 speed = 40.0
 on_target_lost = NodePath("../Wander")
-low_health_percentage = 0.0

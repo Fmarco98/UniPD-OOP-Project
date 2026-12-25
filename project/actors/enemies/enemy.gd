@@ -38,12 +38,10 @@ func get_target_position() -> Vector2:
 	return _perception.get_target_position()
 
 func get_perception_range() -> float:
-	# Uso come 'static_cast' perchè è un CircleShape2D
-	return (_perception.collision_shape.shape as CircleShape2D).radius
+	return _perception.get_perception_range()
 
 func set_perception_range(new_range: float) -> void:
-	# Uso come 'static_cast' perchè è un CircleShape2D
-	(_perception.collision_shape.shape as CircleShape2D).radius = new_range
+	_perception.set_perception_range(new_range)
 
 func _die() -> void:
 	queue_free()

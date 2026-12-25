@@ -1,32 +1,39 @@
 [gd_scene format=3 uid="uid://dujuxox0p1d00"]
 
 [ext_resource type="Script" uid="uid://o10fnl2n7v7d" path="res://mob_spawners/mob_spawner.gd" id="1_in2sl"]
-[ext_resource type="Texture2D" uid="uid://c5673dsiij0nw" path="res://assets/tiny_dungeon/tilemap_packed.png" id="1_syr38"]
+[ext_resource type="PackedScene" uid="uid://bio46nspo5by6" path="res://actors/enemies/slime/slime.tscn" id="2_ts4qi"]
+[ext_resource type="PackedScene" uid="uid://c3brj3chaho0" path="res://actors/enemies/rat/rat.tscn" id="3_iim8h"]
 [ext_resource type="Script" uid="uid://by7v4gwetl80m" path="res://common/components/spawner.gd" id="3_kacsl"]
 [ext_resource type="Script" uid="uid://dyfq1i2uxti7w" path="res://common/components/perception.gd" id="4_eyfww"]
+[ext_resource type="PackedScene" uid="uid://devtjtcdq16dp" path="res://actors/enemies/rusher/rusher.tscn" id="4_nkucg"]
 [ext_resource type="Script" uid="uid://co6ux6sekdx4m" path="res://common/state_machine/state_machine.gd" id="5_edav6"]
+[ext_resource type="PackedScene" uid="uid://b7022v47co0oc" path="res://actors/enemies/bomber/bomber.tscn" id="5_ydv71"]
 [ext_resource type="Script" uid="uid://by3ypkyqex2if" path="res://common/state_machine/states/cooldown_state.gd" id="6_bdu62"]
+[ext_resource type="Texture2D" uid="uid://ph7nw6u3iq5d" path="res://assets/top_down_basic-v1.2.3/Texture/Extra/TX Props with Shadow.png" id="6_ts4qi"]
 [ext_resource type="Script" uid="uid://bq4qfs5ef6phy" path="res://mob_spawners/states/trigger_wait_state.gd" id="7_dlxc7"]
 [ext_resource type="Script" uid="uid://cce0s07te1740" path="res://mob_spawners/states/defeated_state.gd" id="8_mkpvj"]
 [ext_resource type="Script" uid="uid://byq404g3q4ilt" path="res://mob_spawners/states/spawning_state.gd" id="9_3boeg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
-size = Vector2(16, 16)
+size = Vector2(12, 25)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xrivr"]
-atlas = ExtResource("1_syr38")
-region = Rect2(80, 80, 16, 16)
+atlas = ExtResource("6_ts4qi")
+region = Rect2(227.591, 9.817455, 24.484283, 51.089417)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_xrivr"]
 radius = 160.0
 
 [node name="MobSpawner" type="StaticBody2D" unique_id=1750870826]
 script = ExtResource("1_in2sl")
+mobs = Array[PackedScene]([ExtResource("2_ts4qi"), ExtResource("3_iim8h"), ExtResource("4_nkucg"), ExtResource("5_ydv71")])
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1643147854]
+position = Vector2(0, 0.5)
 shape = SubResource("RectangleShape2D_xrivr")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=86129349]
+scale = Vector2(0.5, 0.5)
 texture = SubResource("AtlasTexture_xrivr")
 
 [node name="Spawner" type="Node" parent="." unique_id=439940531]
@@ -35,6 +42,7 @@ script = ExtResource("3_kacsl")
 
 [node name="Perception" type="Area2D" parent="." unique_id=1312852685]
 unique_name_in_owner = true
+visible = false
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("4_eyfww")
@@ -67,10 +75,12 @@ after_spawn = NodePath("../Cooldown")
 
 [node name="Label" type="Label" parent="." unique_id=1030459681]
 unique_name_in_owner = true
-offset_left = -13.0
-offset_top = -16.0
-offset_right = 73.666664
-offset_bottom = 7.0
-scale = Vector2(0.3, 0.3)
+offset_left = -42.0
+offset_top = -25.0
+offset_right = 42.0
+offset_bottom = -13.0
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 8
+text = "Triggered"
 horizontal_alignment = 1
 vertical_alignment = 1

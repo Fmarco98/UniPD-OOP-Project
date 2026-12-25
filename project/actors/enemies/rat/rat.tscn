@@ -3,28 +3,36 @@
 [ext_resource type="PackedScene" uid="uid://d20b2k6q11uug" path="res://actors/enemies/enemy.tscn" id="1_p6gcy"]
 [ext_resource type="Texture2D" uid="uid://c5673dsiij0nw" path="res://assets/tiny_dungeon/tilemap_packed.png" id="2_ky5c4"]
 [ext_resource type="Script" uid="uid://bbl5freqftprh" path="res://actors/enemies/states/camouflaged_state.gd" id="3_4n2tx"]
+[ext_resource type="Texture2D" uid="uid://ph7nw6u3iq5d" path="res://assets/top_down_basic-v1.2.3/Texture/Extra/TX Props with Shadow.png" id="4_8rjoj"]
 [ext_resource type="Script" uid="uid://raa4v1kepda7" path="res://actors/enemies/states/enemy_chase_state.gd" id="4_y6t5h"]
+[ext_resource type="Texture2D" uid="uid://dacemi30w26en" path="res://assets/top_down_basic-v1.2.3/Texture/TX Props.png" id="5_76jlv"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ky5c4"]
 atlas = ExtResource("2_ky5c4")
 region = Rect2(64, 160, 16, 16)
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_ip177"]
+radius = 64.0
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_xrivr"]
-atlas = ExtResource("2_ky5c4")
-region = Rect2(0, 16, 16, 16)
+atlas = ExtResource("4_8rjoj")
+region = Rect2(128, 480, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_13qdw"]
-atlas = ExtResource("2_ky5c4")
-region = Rect2(0, 32, 16, 16)
+atlas = ExtResource("5_76jlv")
+region = Rect2(160, 480, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_b1lj4"]
-atlas = ExtResource("2_ky5c4")
-region = Rect2(64, 48, 16, 16)
+atlas = ExtResource("5_76jlv")
+region = Rect2(288, 480, 32, 32)
 
 [node name="Rat" unique_id=2011300552 instance=ExtResource("1_p6gcy")]
 
 [node name="Sprite2D" parent="." index="0" unique_id=800632171]
 texture = SubResource("AtlasTexture_ky5c4")
+
+[node name="CollisionShape2D" parent="Perception" parent_id_path=PackedInt32Array(701423481) index="0" unique_id=1221146429]
+shape = SubResource("CircleShape2D_ip177")
 
 [node name="StateMachine" parent="." index="6" unique_id=1687332510 node_paths=PackedStringArray("initial_state")]
 initial_state = NodePath("Camouflaged")
@@ -36,14 +44,17 @@ on_target_acquired = NodePath("../Chase")
 
 [node name="Sprite" type="Sprite2D" parent="StateMachine/Camouflaged" index="0" unique_id=1301615349]
 visible = false
+scale = Vector2(0.5, 0.5)
 texture = SubResource("AtlasTexture_xrivr")
 
 [node name="Sprite2" type="Sprite2D" parent="StateMachine/Camouflaged" index="1" unique_id=1345977815]
 visible = false
+scale = Vector2(0.5, 0.5)
 texture = SubResource("AtlasTexture_13qdw")
 
 [node name="Sprite3" type="Sprite2D" parent="StateMachine/Camouflaged" index="2" unique_id=1828102872]
 visible = false
+scale = Vector2(0.5, 0.5)
 texture = SubResource("AtlasTexture_b1lj4")
 
 [node name="Chase" type="Node" parent="StateMachine" index="1" unique_id=1630070404 node_paths=PackedStringArray("on_target_lost")]

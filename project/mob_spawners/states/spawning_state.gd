@@ -22,7 +22,5 @@ func physics_update(delta: float) -> void:
 	pass
 
 func _pick_spawn_position() -> Vector2:
-	#TODO: check di validità
-	
 	var offset: Vector2 = Vector2.from_angle(randf() * TAU) * randf() * _mob_spawner.spawn_radius
 	return _mob_spawner.global_position + offset
