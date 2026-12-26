@@ -28,11 +28,8 @@ initial_state = NodePath("Wander")
 
 [node name="Wander" type="Node" parent="StateMachine" index="0" unique_id=301325960 node_paths=PackedStringArray("on_target_acquired")]
 script = ExtResource("3_wander")
-radius = 255.0
-pause_time = 0.0
 on_target_acquired = NodePath("../Chase")
 
 [node name="Chase" type="Node" parent="StateMachine" index="1" unique_id=1177155795 node_paths=PackedStringArray("on_target_lost")]
 script = ExtResource("4_chase")
-speed = 40.0
 on_target_lost = NodePath("../Wander")

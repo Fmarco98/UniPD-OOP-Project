@@ -7,7 +7,7 @@ extends MobSpawnerState
 func enter() -> void:
 	var mob_to_spawn: int = min(_mob_spawner.get_mobs_to_spawn_numer(), _mob_spawner.spawn_set_dimentions)
 	
-	for i in range(mob_to_spawn):
+	for i: int in range(mob_to_spawn):
 		var mob: Enemy = _mob_spawner.mobs[randi_range(0, _mob_spawner.mobs.size()-1)].instantiate()
 		mob.global_position = _pick_spawn_position()
 		_mob_spawner.spawn(mob)

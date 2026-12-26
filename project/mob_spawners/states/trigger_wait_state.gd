@@ -6,7 +6,7 @@ extends MobSpawnerState
 
 func enter() -> void:
 	await perception.target_acquired
-	_mob_spawner.triggerd.emit()
+	_mob_spawner.triggered.emit()
 	_transition_to(on_target_percepted)
 
 func physics_update(delta: float) -> void:

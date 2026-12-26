@@ -2,7 +2,7 @@ class_name MobSpawner
 extends StaticBody2D
 
 signal mob_spawned(mob: Enemy)
-signal triggerd
+signal triggered
 signal defeated
 
 @export var mob_to_spawn_num: int = 3

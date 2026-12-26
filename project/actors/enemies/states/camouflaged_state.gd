@@ -1,12 +1,12 @@
 class_name CamoufalgedState
 extends EnemyState
 
-@export_range(1.0, 300.0, 1.0) var perception_range: float = 40.0
+@export_range(1.0, 300.0, 1.0) var perception_range: float = 20.0
 @export var on_target_acquired: State
 
 var _camouflaged_sprites: Array[Sprite2D]
 
-var _enemy_sprite: Sprite2D
+var _enemy_sprite: Sprite2D = null
 var _original_range: float
 
 
@@ -36,8 +36,16 @@ func physics_update(_delta: float) -> void:
 func exit() -> void:
 	_enemy_sprite.show()
 	_enemy.change_sprite(_enemy_sprite).queue_free()
+	_enemy_sprite = null
 	_enemy.set_perception_range(_original_range)
 
 
 func _get_random_sprite() -> Sprite2D:
 	return _camouflaged_sprites[randi_range(0, _camouflaged_sprites.size()-1)]
+
+
+func _notification(notification: int) -> void:
+	# Previene il memory leak di _enemy_sprite: se il nemico è uccisono mentre camuffato lo sprite 
+	# non viene ditrutto poichè non fa parte dell'albero
+	if notification == NOTIFICATION_PREDELETE and _enemy_sprite != null:
+		_enemy_sprite.free()

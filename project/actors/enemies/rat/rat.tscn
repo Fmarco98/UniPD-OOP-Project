@@ -39,7 +39,6 @@ initial_state = NodePath("Camouflaged")
 
 [node name="Camouflaged" type="Node" parent="StateMachine" index="0" unique_id=731483342 node_paths=PackedStringArray("on_target_acquired")]
 script = ExtResource("3_4n2tx")
-perception_range = 20.0
 on_target_acquired = NodePath("../Chase")
 
 [node name="Sprite" type="Sprite2D" parent="StateMachine/Camouflaged" index="0" unique_id=1301615349]

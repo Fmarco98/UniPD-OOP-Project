@@ -42,7 +42,6 @@ script = ExtResource("3_kacsl")
 
 [node name="Perception" type="Area2D" parent="." unique_id=1312852685]
 unique_name_in_owner = true
-visible = false
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("4_eyfww")

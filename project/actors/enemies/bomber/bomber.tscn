@@ -47,7 +47,6 @@ after_flee = NodePath("../DistanceAttack")
 script = ExtResource("5_434pj")
 on_target_lost = NodePath("../Wander")
 after_attack = NodePath("../Cooldown")
-target_too_close_range = 50.0
 on_target_too_close = NodePath("../Flee")
 spawner = NodePath("../../Spawner")
 attackStrategy = NodePath("BombingStrategy")
