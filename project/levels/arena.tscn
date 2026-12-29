@@ -72,17 +72,17 @@ position = Vector2(877, 592)
 unique_name_in_owner = true
 
 [node name="MobSpawner" parent="MobSpawners" unique_id=1750870826 instance=ExtResource("8_1kmof")]
-position = Vector2(169, 148)
+position = Vector2(168, 143)
 mob_to_spawn_num = 4
 spawn_set_dimentions = 2
 
 [node name="MobSpawner2" parent="MobSpawners" unique_id=1253668131 instance=ExtResource("8_1kmof")]
-position = Vector2(456, 545)
+position = Vector2(456, 544)
 mob_to_spawn_num = 2
 spawn_delay = 5.0
 
 [node name="MobSpawner3" parent="MobSpawners" unique_id=830204497 instance=ExtResource("8_1kmof")]
-position = Vector2(741, 131)
+position = Vector2(744, 128)
 mob_to_spawn_num = 10
 spawn_set_dimentions = 3
 spawn_delay = 20.0

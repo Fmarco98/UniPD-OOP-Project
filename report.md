@@ -71,10 +71,7 @@ stati aggiunti o modificati.
 
 ![Gerarchia degli stati (versione estesa: `diagrams/uml/stati.png`)](diagrams/uml/stati_compatto.png){width=60% height=50%}
 
-La sotto-gerarchia `MobSpawnerState` deriva dalla scelta di implementare i mob spawner (funzionalità aggiuntiva) con lo State Pattern. `CooldownState` deriva invece direttamente da `State`, senza classi intermedie, per due motivi che ne aumentano la riutilizzabilità:
-
-1. non necessita di `_enemy` (introdotto da `EnemyState`): una volta attivato, il suo comportamento dipende solo da un timer;
-2. è condiviso tra più entità: `Bomber` (dopo ogni bomba) e `MobSpawner` (dopo ogni orda).
+La sotto-gerarchia `MobSpawnerState` deriva dalla scelta di implementare i mob spawner (funzionalità aggiuntiva) con lo State Pattern. `CooldownState` deriva direttamente da `State`, senza la classe intermedia `EnemyState`, perchè non necessita di `_enemy` per il proprio comportamento, il quale dipende solo da un timer. Questo permette di amentare la riutilizzabilità, infatti è condivisa tra più entità: `Bomber` (dopo ogni bomba) e `MobSpawner` (dopo ogni orda).
 
 `DistanceAttackState`, anziché essere una classe astratta da cui derivare i singoli attacchi a distanza (es. `BombingAttack`), è composto con un membro `DistanceAttackStrategy` che definisce come attaccare. Per l'estensione le due scelte sono equivalenti (un nuovo attacco richiede una nuova classe derivata, dallo stato o dalla strategia), ma la composizione permette, con una banale modifica al codice, di cambiare strategia dinamicamente, senza numerosi stati e una "complessa" gestione delle transizioni.
 
@@ -112,9 +109,9 @@ Per favorire l'estensibilità sono stati usati diversi pattern.
 
 ### State Pattern [vincolo di progetto]
 
-`State` definisce i metodi polimorfi `enter()`, `exit()`, `physics_update(...)` (astratto, ovvero virtuale puro), `update(...)` e `handle_input(...)`; ogni stato concreto ne ridefinisce almeno uno (`physics_update(...)` compreso).
+`State` definisce i metodi polimorfi `enter()`, `exit()`, `physics_update(...)` (astratto, ovvero virtuale puro), `update(...)` e `handle_input(...)`; ogni stato concreto ne ridefinisce almeno uno (`physics_update(...)` compreso). Per esempio, in `physics_update(...)` `CamouflagedState` attende il target, mentre `DistanceAttackState` effettua l'attacco in base alla `DistanceAttackStrategy`.
 
-Il pattern gestisce tramite stati il comportamento nel tempo di attori (`Enemy`, `Player`) ed elementi statici (`MobSpawner`). Nuovi nemici si possono comporre con stati esistenti o definendone di nuovi. Per esempio, in `physics_update(...)` `Camouflaged` attende il target, mentre `DistanceAttack` effettua l'attacco in base alla `DistanceAttackStrategy`.
+Il pattern gestisce tramite stati il comportamento nel tempo di attori (`Enemy`, `Player`) ed elementi statici (`MobSpawner`). Nuovi nemici si possono comporre con stati esistenti o definendone di nuovi.
 
 ### Template Method Pattern
 
@@ -202,10 +199,10 @@ La tabella seguente è solo un esempio del formato.
 | Creazione delle scene dei nemici            |            2 |           1,5 |
 | Test e debug                                |            2 |           2,5 |
 | Stesura della relazione                     |            1 |          1,75 |
-| Mob Spawner e Interagibili                 |            ~ |          1,75 |
+| Mob Spawner e Interagibili                  |            ~ |          1,75 |
 | UI e mappa                                  |            ~ |             1 |
 | --------------------------------------------|--------------|---------------|
-| **Totale**                                  |       **15** |         16,25 |
+| **Totale**                                  |       **15** |     **16,25** |
 
 <!--
 ## Differenze rispetto alla consegna precedente
