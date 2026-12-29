@@ -50,7 +50,7 @@ func _die() -> void:
 func _on_state_machine_state_changed(new_state: State) -> void:
 	_state_label.text = new_state.name
 
-func _on_health_changed(current: int, maximum: int) -> void:
+func _on_health_changed(current: int, _maximum: int) -> void:
 	if not _healthBar.is_visible_in_tree():
 		_healthBar.show()
 	

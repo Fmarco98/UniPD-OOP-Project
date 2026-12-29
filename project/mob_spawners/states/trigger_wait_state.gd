@@ -9,5 +9,5 @@ func enter() -> void:
 	_mob_spawner.triggered.emit()
 	_transition_to(on_target_percepted)
 
-func physics_update(delta: float) -> void:
+func physics_update(_delta: float) -> void:
 	pass

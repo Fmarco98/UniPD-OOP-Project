@@ -44,8 +44,8 @@ func _get_random_sprite() -> Sprite2D:
 	return _camouflaged_sprites[randi_range(0, _camouflaged_sprites.size()-1)]
 
 
-func _notification(notification: int) -> void:
+func _notification(what: int) -> void:
 	# Previene il memory leak di _enemy_sprite: se il nemico è uccisono mentre camuffato lo sprite 
 	# non viene ditrutto poichè non fa parte dell'albero
-	if notification == NOTIFICATION_PREDELETE and _enemy_sprite != null:
+	if what == NOTIFICATION_PREDELETE and _enemy_sprite != null:
 		_enemy_sprite.free()

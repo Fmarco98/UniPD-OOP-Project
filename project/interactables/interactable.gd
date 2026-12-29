@@ -11,7 +11,7 @@ func _ready() -> void:
 	area_entered.connect(_on_interactor_enter)
 	area_exited.connect(_on_interactor_left)
 
-func can_interact(player: Player) -> bool:
+func can_interact(_player: Player) -> bool:
 	return true
 
 func interact(player: Player) -> void:
@@ -21,8 +21,8 @@ func interact(player: Player) -> void:
 
 @abstract func _on_interact(player: Player) -> void
 
-func _on_interactor_enter(area: Area2D) -> void:
+func _on_interactor_enter(_area: Area2D) -> void:
 	_label.show()
 
-func _on_interactor_left(area: Area2D) -> void:
+func _on_interactor_left(_area: Area2D) -> void:
 	_label.hide()

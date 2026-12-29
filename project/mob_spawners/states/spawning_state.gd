@@ -5,6 +5,9 @@ extends MobSpawnerState
 @export var after_spawn: State
 
 func enter() -> void:
+	pass
+
+func physics_update(_delta: float) -> void:
 	var mob_to_spawn: int = min(_mob_spawner.get_mobs_to_spawn_numer(), _mob_spawner.spawn_set_dimentions)
 	
 	for i: int in range(mob_to_spawn):
@@ -17,9 +20,6 @@ func enter() -> void:
 		return
 	
 	_transition_to(after_spawn)
-
-func physics_update(delta: float) -> void:
-	pass
 
 func _pick_spawn_position() -> Vector2:
 	var offset: Vector2 = Vector2.from_angle(randf() * TAU) * randf() * _mob_spawner.spawn_radius

@@ -8,5 +8,5 @@ func enter() -> void:
 	await get_tree().create_timer(cooldown_time).timeout
 	_transition_to(after_cooldown)
 
-func physics_update(delta: float) -> void:
+func physics_update(_delta: float) -> void:
 	pass

@@ -13,7 +13,7 @@ extends EnemyState
 func _ready() -> void:
 	assert(not transit_after_attack or after_attack != null, "Possibilita' di transitare verso un null state")
 
-func physics_update(delta: float) -> void:
+func physics_update(_delta: float) -> void:
 	if not _enemy.has_target():
 		_transition_to(on_target_lost)
 		return
